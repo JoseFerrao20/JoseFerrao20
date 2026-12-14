@@ -16,6 +16,19 @@
 - **Um site leve:** páginas estáticas em Svelte com JSON pequenos, que funcionam sem rede e se instalam no telemóvel. Começou no Evidence e saiu dele página a página (12 MB → 200 KB).
 - Cerca de 275 testes (pytest, dbt e Playwright, com acessibilidade verificada pelo axe), dados abertos em CSV e decisões registadas em ADR.
 
+### 🚌 [carris-metropolitana-live](https://github.com/JoseFerrao20/carris-metropolitana-live)
+
+[![CI](https://github.com/JoseFerrao20/carris-metropolitana-live/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/carris-metropolitana-live/actions/workflows/ci.yml)
+
+**Atraso real de cada autocarro, paragem a paragem.** Um pipeline de streaming que recolhe a posição dos mais de 1 000 autocarros da Carris Metropolitana a cada 5 segundos, compara cada passagem por uma paragem com o horário GTFS e mostra tudo num mapa ao vivo.
+
+[![Mapa ao vivo com os autocarros da Área Metropolitana de Lisboa, coloridos pelo atraso](https://raw.githubusercontent.com/JoseFerrao20/carris-metropolitana-live/main/docs/img/map.png)](https://github.com/JoseFerrao20/carris-metropolitana-live)
+
+- **Streaming:** coletor em Python (asyncio, backoff e circuit breaker) → Redpanda (API Kafka) → TimescaleDB, com agregados contínuos por linha e por hora.
+- **Entrega sem perdas nem duplicados:** at-least-once com inserção idempotente, ordem garantida por veículo e um watermark para eventos fora de ordem (testado com o Hypothesis).
+- **Medido contra a API real:** 45 a 70 posições novas por segundo, latência do coletor ao browser de 0,8 s (p50) e 1,8 s (p95), e 99,9 % das chegadas associadas ao horário.
+- Mapa em React + TypeScript com MapLibre (WebGL) e Server-Sent Events, contas com sessões revogáveis e Argon2id, e deploy com Caddy e HTTPS.
+
 ### 🛡️ [Warrantly](https://github.com/JoseFerrao20/warrantly)
 
 [![Backend](https://github.com/JoseFerrao20/warrantly/actions/workflows/backend.yml/badge.svg)](https://github.com/JoseFerrao20/warrantly/actions/workflows/backend.yml)
@@ -41,9 +54,22 @@ Biblioteca Python que lê e valida o **código QR das faturas portuguesas** (o d
 - Publicada no PyPI (`pip install faturapt`), com trusted publishing a partir do GitHub Actions.
 - Regras conferidas com a especificação técnica da AT. Os exemplos do próprio documento fazem parte dos testes, e há testes de ida e volta com o Hypothesis.
 
+### ⚖️ [diario-republica-ai](https://github.com/JoseFerrao20/diario-republica-ai)
+
+[![CI](https://github.com/JoseFerrao20/diario-republica-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/diario-republica-ai/actions/workflows/ci.yml)
+
+**Perguntas sobre legislação portuguesa, respondidas com citações verificáveis.** Um sistema RAG sobre o texto consolidado do Diário da República, dividido por artigo: cada resposta cita o diploma, o artigo e a ligação oficial, e quando as fontes não respondem a aplicação diz que não sabe.
+
+[![Interface: uma pergunta sobre aviso prévio e a resposta com citações do Código do Trabalho](https://raw.githubusercontent.com/JoseFerrao20/diario-republica-ai/main/docs/img/interface.png)](https://github.com/JoseFerrao20/diario-republica-ai)
+
+- **Pesquisa híbrida** em SQLite: BM25 (FTS5) e vetores (sqlite-vec) fundidos com RRF, sobre ~5 000 artigos.
+- **Avaliada no CI em cada push,** com 59 perguntas escritas à mão: o híbrido chega a Recall@8 de 0,82 (BM25 sozinho: 0,73).
+- Respostas com o Claude e a Citations API, com registo do custo e da latência de cada pergunta. As métricas das respostas ainda não estão medidas, e o README diz isso mesmo.
+- Adaptador direto ao DRE validado contra respostas reais: apanhou artigos revogados que seriam citados como em vigor.
+
 ## Com o que trabalho
 
-**Python** (FastAPI, SQLAlchemy, pytest) · **Dados** (dbt, DuckDB, Parquet) · **TypeScript** (React, Svelte, React Native com Expo) · **PostgreSQL** · **AWS** e **Terraform** · **GitHub Actions** · **Playwright**
+**Python** (FastAPI, SQLAlchemy, pytest, asyncio) · **Dados** (dbt, DuckDB, Parquet, Redpanda/Kafka, TimescaleDB) · **IA** (RAG, pesquisa híbrida, Claude API) · **TypeScript** (React, Svelte, React Native com Expo) · **PostgreSQL** · **AWS** e **Terraform** · **GitHub Actions** · **Playwright**
 
 ## Como trabalho
 
