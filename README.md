@@ -29,6 +29,17 @@
 - **Medido contra a API real:** 45 a 70 posições novas por segundo, latência do coletor ao browser de 0,8 s (p50) e 1,8 s (p95), e 99,9 % das chegadas associadas ao horário.
 - Mapa em React + TypeScript com MapLibre (WebGL) e Server-Sent Events, contas com sessões revogáveis e Argon2id, e deploy com Caddy e HTTPS.
 
+### ⚡ [previsao-eletricidade-pt](https://github.com/JoseFerrao20/previsao-eletricidade-pt)
+
+[![CI](https://github.com/JoseFerrao20/previsao-eletricidade-pt/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/previsao-eletricidade-pt/actions/workflows/ci.yml)
+
+**Previsão do consumo e da produção eólica e solar de Portugal para as próximas 48 horas,** com os dados da REN e as previsões meteorológicas do Open-Meteo. Corre sozinho todas as noites e publica um [painel ao vivo](https://joseferrao20.github.io/previsao-eletricidade-pt/).
+
+- **Avaliação honesta:** backtest semana a semana ao longo de um ano, contra três modelos simples, e só com a meteorologia tal como era conhecida na altura da previsão.
+- **Bate os modelos simples nos três alvos:** no último backtest, o LightGBM teve um erro de 2,9 % no consumo e reduziu o erro absoluto em 76 % na eólica e em 48 % no solar face ao naive sazonal.
+- **MLOps completo no GitHub Actions:** registo de modelos com campeão e candidatos, regra de promoção, vigilância do erro realizado e do drift, alertas que abrem uma issue e retreino automático.
+- Os números do README são escritos pelos próprios workflows a partir dos dados reais, e nenhum foi escrito à mão.
+
 ### 🛡️ [Warrantly](https://github.com/JoseFerrao20/warrantly)
 
 [![Backend](https://github.com/JoseFerrao20/warrantly/actions/workflows/backend.yml/badge.svg)](https://github.com/JoseFerrao20/warrantly/actions/workflows/backend.yml)
@@ -42,6 +53,17 @@
 - Infraestrutura na AWS descrita em Terraform (Lambda, S3, CloudFront, SES, EventBridge) e CI/CD no GitHub Actions, com um script que verifica o primeiro deploy antes de correr.
 - Cerca de 540 testes automáticos: pytest, Vitest, jest-expo e Playwright, com acessibilidade verificada pelo axe.
 - Lê as faturas pelo código QR com o faturapt, que nasceu deste projeto: na app, basta apontar a câmara ao QR.
+
+### 📮 [hookrelay](https://github.com/JoseFerrao20/hookrelay)
+
+[![CI](https://github.com/JoseFerrao20/hookrelay/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/hookrelay/actions/workflows/ci.yml)
+
+**Serviço de entrega de webhooks fiável:** recebe eventos e entrega-os aos endpoints subscritos com tentativas repetidas, backoff exponencial, assinatura e fila de mensagens mortas, para que quem recebe nunca perca um evento sem saber.
+
+- Java 21 e Spring Boot 3, com o PostgreSQL como fonte de verdade e o RabbitMQ a distribuir o trabalho. As entregas são reclamadas com `FOR UPDATE SKIP LOCKED` e têm versão, por isso uma mensagem repetida ou atrasada é descartada em vez de gerar um segundo envio.
+- **Segurança:** assinatura HMAC com rotação de segredos sem interrupção, proteção contra SSRF, chaves de idempotência e limites de pedidos por chave.
+- **Operação:** métricas Prometheus, dashboard Grafana, tracing OpenTelemetry, alertas com runbook, e reenvio e replay de eventos pela API de administração.
+- Testado com carga: 250 entregas por segundo numa instância, com latência p95 de 1,7 s. Cerca de 190 testes com Testcontainers, 8 ADRs e imagem publicada no GHCR (v0.1.0).
 
 ### 🧾 [faturapt](https://github.com/JoseFerrao20/faturapt)
 
@@ -82,7 +104,7 @@ Biblioteca Python que lê e valida o **código QR das faturas portuguesas** (o d
 
 ## Com o que trabalho
 
-**Python** (FastAPI, SQLAlchemy, pytest, asyncio) · **Dados** (dbt, DuckDB, Parquet, Redpanda/Kafka, TimescaleDB) · **IA** (RAG, pesquisa híbrida, Claude API) · **TypeScript** (React, Svelte, React Native com Expo) · **PostgreSQL** · **AWS** e **Terraform** · **GitHub Actions** · **Playwright**
+**Python** (FastAPI, SQLAlchemy, pytest, asyncio) · **Dados** (dbt, DuckDB, Parquet, Redpanda/Kafka, TimescaleDB) · **IA e ML** (RAG, pesquisa híbrida, Claude API, LightGBM) · **Java** (Spring Boot, RabbitMQ) · **Observabilidade** (Prometheus, Grafana, OpenTelemetry) · **TypeScript** (React, Svelte, React Native com Expo) · **PostgreSQL** · **AWS** e **Terraform** · **GitHub Actions** · **Playwright**
 
 ## Como trabalho
 
