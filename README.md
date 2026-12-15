@@ -67,6 +67,19 @@ Biblioteca Python que lê e valida o **código QR das faturas portuguesas** (o d
 - Respostas com o Claude e a Citations API, com registo do custo e da latência de cada pergunta. As métricas das respostas ainda não estão medidas, e o README diz isso mesmo.
 - Adaptador direto ao DRE validado contra respostas reais: apanhou artigos revogados que seriam citados como em vigor.
 
+### ✅ [gestor-de-tarefas](https://github.com/JoseFerrao20/gestor-de-tarefas)
+
+[![CI](https://github.com/JoseFerrao20/gestor-de-tarefas/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/gestor-de-tarefas/actions/workflows/ci.yml)
+
+**Gestor de tarefas pessoais, pronto para produção.** Lista, quadro Kanban e calendário com arrastar e largar, tarefas que se repetem, lembretes por email e push no browser, adição rápida em linguagem natural (PT e EN) e feed iCal.
+
+[![A página "Hoje" com as tarefas em atraso e para hoje](https://raw.githubusercontent.com/JoseFerrao20/gestor-de-tarefas/main/docs/img/hoje.png)](https://github.com/JoseFerrao20/gestor-de-tarefas)
+
+- React + TypeScript (TanStack Query) e FastAPI + PostgreSQL, organizados por funcionalidade, com os tipos da API gerados a partir do OpenAPI.
+- **Autenticação a sério:** JWT em cookies `httpOnly`, sessões revogáveis, rotação do refresh token com deteção de reutilização e limite de tentativas de login sem Redis.
+- **Datas sem desvios:** a recorrência é calculada a partir de uma âncora no fuso horário da tarefa, e os lembretes nunca saem em duplicado, mesmo que o job corra duas vezes.
+- Cerca de 300 testes (pytest contra PostgreSQL real e Vitest) e Playwright sobre a stack Docker completa no CI. Deploy automático por SSH com Caddy e HTTPS, e backups diários.
+
 ## Com o que trabalho
 
 **Python** (FastAPI, SQLAlchemy, pytest, asyncio) · **Dados** (dbt, DuckDB, Parquet, Redpanda/Kafka, TimescaleDB) · **IA** (RAG, pesquisa híbrida, Claude API) · **TypeScript** (React, Svelte, React Native com Expo) · **PostgreSQL** · **AWS** e **Terraform** · **GitHub Actions** · **Playwright**
